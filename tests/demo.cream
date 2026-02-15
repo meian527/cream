@@ -1,0 +1,33 @@
+Tokens {
+	Plus 	= '+'[],
+	Minus 	= '-'[],
+	Mul   	= '*'[],
+	Div   	= '/'[],
+	LParen 	= '('[],
+	RParen 	= ')'[],
+	Number 	= digit[digit],
+}
+
+###
+Nodes {
+	ASTNode = [],
+	ExprNode(ASTNode) = [],
+    BinaryExprNode(ExprNode) = [l: ExprNode, op: Token, r: ExprNode],
+	NumberNode(ExprNode) = [num: Token],
+	UnaryExprNode(ExprNode) = [op: Token, e: ExprNode]
+}
+
+Grammars {
+	factor = [
+		[Number] = NumberNode,
+		[Minus, $expr] = UnaryExprNode,
+		LParen[$expr]RParen = ExprNode,
+	],
+	term = [
+		[$factor, [(Mul || Div), $factor]...] = BinaryExprNode
+	],
+	expr = [
+		[$term, [(Plus || Minus), $term]...]  = BinaryExprNode
+	]
+}
+###
